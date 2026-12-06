@@ -27,7 +27,7 @@ jobs:
     env:
       IMAGE: ghcr.io/${{ github.repository_owner }}/sentimo-api
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Configure cluster access
         run: |
