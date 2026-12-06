@@ -159,7 +159,7 @@ jobs:
           name: image
           path: /tmp
       - name: Create kind cluster
-        uses: helm/kind-action@v1.10.0
+        uses: helm/kind-action@v1.15.2
         with:
           cluster_name: sentimo-ci
       - name: Load image into the cluster
