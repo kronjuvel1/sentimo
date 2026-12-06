@@ -1,14 +1,14 @@
 # syntax=docker/dockerfile:1.7
 
 # ---- Build stage: compile wheels so the runtime image needs no compilers ----
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 WORKDIR /build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 COPY requirements.txt .
 RUN pip wheel --wheel-dir /wheels -r requirements.txt
 
 # ---- Runtime stage: small, non-root, read-only friendly ----
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 ARG APP_VERSION=dev
 LABEL org.opencontainers.image.title="sentimo" \
       org.opencontainers.image.description="Sentimo ledger API" \
